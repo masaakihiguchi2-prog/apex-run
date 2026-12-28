@@ -370,11 +370,15 @@ function pop(mark){const s=SPOTS.find(x=>x.id===q[0]);if(!s)return;const d=$('po
 function openSpot(id){const s=SPOTS.find(x=>x.id===id),a=D.arr[id],l=r2(s.km-D.tot);$('spotin').innerHTML=`<span class="mute">${s.atoms?'アトムズスポット':'名所'}　${s.pref}</span><h2>${s.name}</h2><div style="width:200px">${a?stampSVG(s,dot(a.d)):`<span class="no ${s.atoms?'a':''}"><b>あと${f1(l)}km</b></span>`}</div><p>${s.text}</p><p class="mute">スタートから${s.km.toLocaleString()}km${a?`　${jd(a.d)}に到着`:''}</p><button data-close>とじる</button>`;$('dspot').showModal()}
 
 // ===== 記録する =====
-let F={who:[],edit:null,sure:0};
-const chips=()=>{const top=$('who').scrollTop;$('who').innerHTML=D.act.map(m=>`<button type="button" data-w="${esc(m.id)}" aria-pressed="${F.who.includes(m.id)}">${av(m)}${esc(m.n)}</button>`).join('');$('who').scrollTop=top};
+let F={who:[],edit:null,sure:0,order:[]};
+// 走った人の並び：このスマホの「わたし」→ このスマホでよく記録する人 → 登録順。スマホごとに覚える
+let useD={};const useGet=()=>demo?useD:ls.get('use',{})||{};
+const usePut=ids=>{const u={...useGet()};for(const i of ids)u[i]=[(u[i]?.[0]||0)+1,Date.now()];demo?useD=u:ls.set('use',u)};
+const byUse=()=>{const u=useGet();return D.act.map((m,i)=>({m,i,c:u[m.id]?.[0]||0,t:u[m.id]?.[1]||0})).sort((a,b)=>(b.m.id===me)-(a.m.id===me)||b.c-a.c||b.t-a.t||a.i-b.i).map(x=>x.m)};
+const chips=()=>{const top=$('who').scrollTop;$('who').innerHTML=F.order.map(m=>`<button type="button" data-w="${esc(m.id)}" aria-pressed="${F.who.includes(m.id)}">${av(m)}${esc(m.n)}</button>`).join('');$('who').scrollTop=top};
 $('quick').innerHTML=[1,1.5,2,3,5,10].map(k=>`<button type="button" data-q="${k}">${k}km</button>`).join('');
 function openLog(who,r){if(!D?.act.length){openMem();toast('先にメンバーを登録してください');return}
- F={who:r?[r.m]:who?[who]:me&&D.by[me]&&!D.by[me].x?[me]:[],edit:r||null,sure:0};$('logt').textContent=r?'記録をなおす':'走った距離を記録';$('whow').hidden=!!r;$('kmi').value=r?r.k:'';$('dati').value=r?r.d:today();$('comi').value=r?.c||'';$('logerr').textContent='';$('logok').textContent=r?'なおす':'記録する';chips();$('dlog').showModal()}
+ F={who:r?[r.m]:who?[who]:me&&D.by[me]&&!D.by[me].x?[me]:[],edit:r||null,sure:0,order:byUse()};$('logt').textContent=r?'記録をなおす':'走った距離を記録';$('whow').hidden=!!r;$('kmi').value=r?r.k:'';$('dati').value=r?r.d:today();$('comi').value=r?.c||'';$('logerr').textContent='';$('logok').textContent=r?'なおす':'記録する';chips();$('dlog').showModal();$('who').scrollTop=0}
 $('who').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=b.dataset.w;F.who=F.who.includes(i)?F.who.filter(x=>x!==i):[...F.who,i];F.sure=0;b.setAttribute('aria-pressed',F.who.includes(i))};
 const kmv=()=>Number($('kmi').value.normalize('NFKC').replace(/,/g,'.').replace(/km/i,'').trim());
 const bump=d=>()=>{$('kmi').value=Math.max(0,r2((kmv()||0)+d))||'';F.sure=0};// ＋−は0.1km刻み。押しつづけると早く動く
@@ -388,7 +392,7 @@ $('flog').onsubmit=async e=>{e.preventDefault();if(busy)return;const k=r2(kmv())
  busy=true;$('logok').disabled=true;let ok=true;const pre=new Set(D.act.filter(m=>week(m).done).map(m=>m.id));
  if(F.edit){const r=F.edit,nd=docId(r.m,d);ok=await save('logs',nd,{m:r.m,r:{[r.id]:{k,d,c,t:r.t||Date.now(),h:r.h||{},x:0}}});if(ok&&nd!==r.doc)ok=await save('logs',r.doc,{r:{[r.id]:{x:1}}})}
  else{const t=Date.now();const left=[];for(const[i,m]of F.who.entries())if(!await save('logs',docId(m,d),{m,r:{[uid()]:{k,d,c,t:t+i}}})){left.push(m)}ok=!left.length;if(left.length&&left.length<F.who.length){F.who=left;chips();er('のこっている人の分だけ保存できませんでした。もう一度おしてください')}}
- busy=false;$('logok').disabled=false;if(!ok)return;const n=F.who.length;$('dlog').close();snd('ok');if(!F.edit){show('map');const nw=D.act.filter(m=>F.who.includes(m.id)&&!pre.has(m.id)&&week(m).done).map(m=>m.n);toast(nw.length?`${nw.join('、')}、今週の目標を達成！`:n>1?`${n}人で合計${f1(k*n)}km、チームに足しました！`:`${f1(k)}km、チームに足しました！`)}else toast('なおしました')};
+ busy=false;$('logok').disabled=false;if(!ok)return;if(!F.edit)usePut(F.who);const n=F.who.length;$('dlog').close();snd('ok');if(!F.edit){show('map');const nw=D.act.filter(m=>F.who.includes(m.id)&&!pre.has(m.id)&&week(m).done).map(m=>m.n);toast(nw.length?`${nw.join('、')}、今週の目標を達成！`:n>1?`${n}人で合計${f1(k*n)}km、チームに足しました！`:`${f1(k)}km、チームに足しました！`)}else toast('なおしました')};
 
 // ===== メンバー =====
 let G={};
