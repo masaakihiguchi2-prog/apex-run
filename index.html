@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>APEX 日本縦断ラン</title>
-<meta name="claude:search" content="チームで走った距離を合計して、佐多岬から宗谷岬まで日本縦断3,000kmをめざすランニング記録アプリ。日本地図の上を走るキャラクターが、通る都道府県ごとにご当地の姿へ変身しながら進み、名所やアトムズスポットに着くとお祝いのポップアップとスタンプが出る。メンバーごとの個人ページ、自分で選ぶ週の目標距離、応援、スタンプ帳、27週の計画表つき。team running tracker, virtual run across Japan, stamp rally.">
+<meta name="claude:search" content="チームで走った距離を合計して、佐多岬から宗谷岬まで日本縦断3,000kmをめざすランニング記録アプリ。日本地図の上を走るキャラクターが、通る都道府県ごとにご当地の姿に変わりながら進み、名所やアトムズスポットに着くとお祝いのポップアップとスタンプが出る。メンバーごとの個人ページ、自分で選ぶ週の目標距離、応援、スタンプ帳、27週の計画表つき。team running tracker, virtual run across Japan, stamp rally.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a7fc2"><meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="APEX">
@@ -42,7 +42,7 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 
 .jog,.swim{transform-box:fill-box;transform-origin:50% 94%}.jog{animation:jog .62s linear infinite}@keyframes jog{0%,100%{transform:rotate(-7deg) scale(1.040,.95)}25%{transform:translateY(-7%) rotate(0) scale(.98,1.030)}50%{transform:rotate(7deg) scale(1.040,.95)}75%{transform:translateY(-7%) rotate(0) scale(.98,1.030)}}.swim{transform-origin:62% 50%;animation:swim .36s infinite alternate ease-in-out}@keyframes swim{from{transform:translateY(-3%) rotate(-8deg) skewY(-3deg)}to{transform:translateY(3%) rotate(6deg) skewY(3deg)}}
 .st{display:block;width:100%;aspect-ratio:448/420;background:url(stamps.webp) 0 0/700% 500% no-repeat;position:relative;container-type:inline-size}.st b{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:#fff;color:#10273a;border-radius:99px;font-size:7cqw;line-height:1;padding:1.600cqw 4cqw;font-weight:900;white-space:nowrap;box-shadow:0 1px 3px #0b203666}.chs{display:block;width:100%;aspect-ratio:1}.chs i{display:block;width:100%;height:100%;background:url(chars.webp) 0 0/700% 600% no-repeat}
-.hen{transform-origin:34px 20px;animation:hen .7s cubic-bezier(.2,1.500,.4,1)}@keyframes hen{0%{transform:scale(.2) rotate(-300deg)}}#lookn{font-size:15px;font-weight:900;color:var(--yel);line-height:1.5;white-space:nowrap}.still *{animation:none!important}
+.hen{transform-origin:34px 20px;animation:hen .7s cubic-bezier(.2,1.500,.4,1)}@keyframes hen{0%{transform:scale(.2) rotate(-300deg)}}#lookn{font-size:15px;font-weight:900;color:var(--yel);line-height:1.5;white-space:nowrap}.still *{animation:none!important}#lookc .chs i{transform:none}
 #barw{background:var(--sea2);color:#fff;padding:14px 18px 18px}#barw>div{max-width:1084px;margin:auto}
 #bar{height:26px;border-radius:99px;background:light-dark(#ffffff55,#ffffff22);display:flex;overflow:hidden;position:relative}#bar i{flex:none;height:100%}
 #barw .row{justify-content:space-between;font-size:14px;font-weight:700;margin-top:6px}
@@ -61,10 +61,10 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 .arr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.arr .st{width:72px}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}#stats div{line-height:1.3}#stats .num{font-size:clamp(22px,6vw,30px);display:block}
 #week{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;border-radius:24px;padding:18px 20px;color:#fff}#week .num{font-size:clamp(26px,7vw,40px);line-height:1.15}#week .st{width:clamp(104px,28vw,150px)}#week .tr{grid-column:1/-1;height:14px;border-radius:99px;background:#ffffff4d;overflow:hidden}#week .tr i{display:block;height:100%;background:#fff}#week p{font-weight:700}
-#lookc{grid-column:1/-1;display:grid;grid-template-columns:clamp(110px,32vw,190px) minmax(0,1fr);gap:14px;align-items:center;background:var(--sea);color:#fff;border-radius:24px;padding:12px 20px 12px 10px}#lookc p{font-weight:700}#lookc h2{line-height:1.25;font-size:clamp(15px,4.300vw,22px)}#lookc span{display:inline-block}@media(min-width:860px){#under{grid-template-columns:repeat(12,minmax(0,1fr))!important}#under>*{grid-column:span 5}#under>#start,#under>#plan{grid-column:1/-1}#under>#week,#under>#lookc{grid-column:span 6}#under>#fd{grid-column:span 7}#under>#lookc:nth-child(3){align-self:stretch}#week[hidden]+#lookc{grid-column:1/-1!important}}
+#lookc{grid-column:1/-1;display:grid;grid-template-columns:clamp(84px,23vw,132px) minmax(0,1fr);gap:14px;align-items:center;background:var(--sea);color:#fff;border-radius:24px;padding:12px 20px 12px 10px}#lookc p{font-weight:700}#lookc h2{line-height:1.25;font-size:clamp(15px,4.300vw,22px)}#lookc span{display:inline-block}@media(min-width:860px){#under{grid-template-columns:repeat(12,minmax(0,1fr))!important}#under>*{grid-column:span 5}#under>#start,#under>#plan{grid-column:1/-1}#under>#week,#under>#lookc{grid-column:span 6}#under>#fd{grid-column:span 7}#under>#lookc:nth-child(3){align-self:stretch}#week[hidden]+#lookc{grid-column:1/-1!important}}
 #plan{grid-column:1/-1}#pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;margin-top:14px;align-items:start}.mo{border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}.mo h3{color:#fff;font-size:16px;padding:8px 14px}.mo button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;width:100%;border-radius:0;background:none;padding:7px 14px;text-align:start;align-items:center;font-weight:700;border-top:1px solid var(--line);line-height:1.35}.mo button.cur{background:light-dark(#fff3b8,#4a4110)}.mo .st{width:38px;margin-left:-2px}.mo .o{width:26px;height:26px;margin:4px;border-radius:50%;border:2px dashed var(--line)}.mo small{color:var(--mute);font-size:13px;font-weight:500}.mo .k{text-align:end}</style>
 <div class="wrap" id="under">
-<div id="start" hidden></div><div id="week" hidden></div><div id="lookc"></div>
+<div id="start" hidden></div><div id="week" hidden></div><div id="lookc" class="still"></div>
 <div id="fd"><h2>みんなの走り</h2><div id="feed"></div><button id="more" class="ghost" hidden style="margin-top:14px">もっと見る</button></div>
 <div><h2>いまのAPEX</h2><div id="stats"></div><div id="made"></div><h2 style="margin-top:32px">最近着いたところ</h2><div id="arrs"></div></div>
 <div id="plan"><h2>27週のけいかく</h2><div id="pls"></div></div>
@@ -229,11 +229,12 @@ function draw(){const w=$('map').clientWidth||360,u=vb[2]/w;$('map').setAttribut
  const cur=at(shown);
  for(const g of document.querySelectorAll('#sps .sc')){const[x,y]=g.dataset.x.split(',').map(Number),s=SPOTS.find(q=>q.id===g.dataset.s),sm=big?1:s.atoms?.72:.55;g.setAttribute('transform',`translate(${x} ${y}) scale(${u})`);g.querySelector('.m').setAttribute('transform',`scale(${sm})`);g.querySelector('.lb').style.display=big||s.atoms||s.id==='sata'||s.id==='soya'?'':'none'}
  $('runner').setAttribute('transform',`translate(${cur}) scale(${u})`);$('man').setAttribute('transform',`scale(${big?.45:w<700?.33:.43}) translate(-34 -58)`)}
-function posAt(k){shown=k;$('done').setAttribute('d',pathTo(Math.max(.01,k)));const l=lookAt(k);if(l!==curL){lookArt(l);$('lookn').textContent=`${l.name}に変身中`;const e=$('look');e.classList.remove('hen');void e.getBoundingClientRect();if(curL)e.classList.add('hen');curL=l}
+function posAt(k){shown=k;$('done').setAttribute('d',pathTo(Math.max(.01,k)));const l=lookAt(k);if(l!==curL){lookArt(l);$('lookn').textContent=l.name;const e=$('look');e.classList.remove('hen');void e.getBoundingClientRect();if(curL)e.classList.add('hen');curL=l}
  const seen=new Set(GEO.seg.filter(s=>s[0]<=k&&k>0).map(s=>s[1])),now=segAt(k);for(const p of document.querySelectorAll('.pf')){p.classList.toggle('done',seen.has(p.dataset.n));p.classList.toggle('now',p.dataset.n===now)}
  for(const g of document.querySelectorAll('#sps .sc')){const s=SPOTS.find(q=>q.id===g.dataset.s),on=k>0&&k+1e-6>=s.km;const m=g.querySelector('.m').firstElementChild;m.setAttribute('fill',s.atoms?(on?'#ffd21f':'#ff5f9e'):on?'#e8391d':'#fff');m.setAttribute('stroke',on||s.atoms?'#10273a':'#5d7f95')}}
-function glide(k,box,done){cancelAnimationFrame(anim);const a=shown,v0=vb,t0=performance.now(),T=calm||document.hidden?0:a===k?500:1700;
- const step=t=>{const p=T?Math.min(1,(t-t0)/T):1,e=p<.5?2*p*p:1-2*(1-p)*(1-p),was=curL;posAt(a+(k-a)*e);if(was!==curL)snd('hen');const b=box==='follow'?nearBox(shown,vb[2]):box;vb=v0.map((q,i)=>q+(b[i]-q)*e);if(box==='follow')vb=nearBox(shown,Math.min(v0[2],v0[3]));draw();if(p<1)anim=requestAnimationFrame(step);else done?.()};if(T)anim=requestAnimationFrame(step);else step(t0)}
+let gliding=false;
+function glide(k,box,done){cancelAnimationFrame(anim);gliding=true;const a=shown,v0=vb,t0=performance.now(),T=calm||document.hidden?0:a===k?500:1700;
+ const step=t=>{const p=T?Math.min(1,(t-t0)/T):1,e=p<.5?2*p*p:1-2*(1-p)*(1-p),was=curL;posAt(a+(k-a)*e);if(was!==curL)snd('hen');const b=box==='follow'?nearBox(shown,vb[2]):box;vb=v0.map((q,i)=>q+(b[i]-q)*e);if(box==='follow')vb=nearBox(shown,Math.min(v0[2],v0[3]));draw();if(p<1)anim=requestAnimationFrame(step);else{gliding=false;done?.()}};if(T)anim=requestAnimationFrame(step);else step(t0)}
 function setZoom(z,box){zoom=z;$('hero').classList.toggle('zoom',z);$('zt').textContent=z?'日本全体':'いまここ';glide(shown,box||(z?nearBox(shown):fullBox()))}
 $('zt').onclick=()=>setZoom(!zoom);
 const zb=f=>()=>{const w=Math.max(90,vb[2]*f);if(w>=fullBox()[2]*.95)return setZoom(false);const c=zoom?[vb[0]+vb[2]/2,vb[1]+vb[3]/2]:at(shown),h=w*vb[3]/vb[2];setZoom(true,[c[0]-w/2,c[1]-h/2,w,h])};
@@ -269,7 +270,7 @@ function render(first){D=derive();const t=D.tot,nx=SPOTS[D.n],n=D.act.length,now
  // 今週の目標と計画表
  const cw=demo?PLAN.find(w=>w.km>t):now<START?PLAN[0]:wp,cm=cw&&MON.find(m=>cw.i>=m[1]&&cw.i<m[2]);$('week').hidden=!cw||!store;
  if(cw){const s=SPOTS.find(x=>x.id===cw.id),lf=r2(cw.km-t),pc=Math.max(0,Math.min(100,(t-cw.from)/(cw.km-cw.from)*100));$('week').style.background=cm[3];
-  $('week').innerHTML=`<div><p>第${cw.i+1}週　${cw.b}〜${cw.e}　<span style="display:inline-block">${now<START&&!demo?'最初の':'今週の'}目標</span></p><div class="num">${s.name}</div><p>${lf<=0?'もう着いた！ このまま次の名所へ':`この週は${cw.km-cw.from}km　<span style="display:inline-block">着くまで あと${f1(lf)}km</span>`}</p></div><div>${stampSVG(s,D.arr[s.id]?dot(D.arr[s.id].d):'')}</div><div class="tr"><i style="width:${pc}%"></i></div>`}
+  $('week').innerHTML=`<div><p>第${cw.i+1}週　${cw.b}〜${cw.e}　<span style="display:inline-block">${now<START&&!demo?'最初の':'今週の'}目標</span></p><div class="num">${s.name}</div><p>${lf<=0?nx?`目標通過済み！ <span style="display:inline-block">次の名所、${nx.name}へ！</span>`:'目標通過済み！':`この週は${cw.km-cw.from}km　<span style="display:inline-block">着くまで あと${f1(lf)}km</span>`}</p></div><div>${stampSVG(s,D.arr[s.id]?dot(D.arr[s.id].d):'')}</div><div class="tr"><i style="width:${pc}%"></i></div>`}
  $('pls').innerHTML=MON.map(([m,a,b,c])=>`<div class="mo"><h3 style="background:${c}">${m}　${(PLAN[b-1].km-PLAN[a].from).toLocaleString()}km 走って ${SPOTS.find(s=>s.id===PLAN[b-1].id).name}へ</h3>${PLAN.slice(a,b).map(w=>{const s=SPOTS.find(x=>x.id===w.id),z=SPOTS.filter(x=>x.atoms&&x.id!==w.id&&x.km>w.from&&x.km<w.km);return `<button class="tilt${w===cw?' cur':''}" data-s="${w.id}">${D.arr[w.id]?stampSVG(s):'<span class="o"></span>'}<span>${s.name}<br><small>${w.b}〜${w.e}${z.length?`　途中で ${z.map(x=>x.name).join('、')}`:''}</small></span><span class="k">${w.km.toLocaleString()}<br><small>+${w.km-w.from}km</small></span></button>`}).join('')}</div>`).join('');
  $('stn').textContent=`${D.n} / ${SPOTS.length}`;
  const cell=s=>`<button class="tilt" data-s="${s.id}">${D.arr[s.id]?stampSVG(s,dot(D.arr[s.id].d)):`<span class="no ${s.atoms?'a':''}"><b>${s.name}</b><span class="mute">${s.km.toLocaleString()}km</span></span>`}</button>`;
@@ -306,7 +307,7 @@ for(const e of['pointerdown','touchend','keydown'])addEventListener(e,wake,{capt
 const SND={
  // 走った記録を足した
  ok:s=>{s.n(784,0,.14,.3);s.n(1047,.1,.3,.3)},
- // 県をこえて変身
+ // 県をこえてランナーが交代
  hen:s=>{[523,659,784,1047,1319].forEach((f,i)=>s.n(f,i*.055,.16,.2,'sine'));s.bell(2093,.3,.5,.1)},
  // 名所に到着（約2.4秒）：かけ足のファンファーレ＋歓声
  spot:s=>{const b=.115;s.crash(0);s.mel([[784,1],[1047,1],[1319,1],[1568,2],[1319,1],[1568,4]],b);s.beat(0,8,b);s.chord([523,659,784,1047],b*6,.7);s.bass([262,392],0,b*4);s.crash(b*6);s.cheer(.35,1.900,.6);s.whistle(b*7);s.claps(b*7,11,.34)},
@@ -349,10 +350,12 @@ $('sndb').onclick=()=>{sndOn=!sndOn;ls.set('snd',sndOn);drawSnd();toast(sndOn?'�
 
 // ===== お祝いポップアップ =====
 let q=[];
+// 着いたのにまだお祝いしていない名所があれば、ほかの画面が閉じたところで必ず出す
+setInterval(()=>{if(live&&!gliding&&!pend&&!document.hidden&&!document.querySelector('dialog[open]')&&shown>=Math.min(D.tot,GOAL)-.01)celebrate()},900);
 function celebrate(fresh){if(!live)return;const key=demo?'dseen':today()<START?'seenp':'seen';let seen=demo?(S.seen||=[]):ls.get(key,null);const got=SPOTS.slice(0,D.n).map(s=>s.id);
  if(seen===null){seen=got.slice(0,-1)}
  seen=seen.filter(i=>got.includes(i));const put=()=>demo?S.seen=seen:ls.set(key,seen);put();
- q=got.filter(i=>!seen.includes(i));if(q.length&&!$('pop').open&&!$('dlog').open)pop(id=>{seen.push(id);put()})}
+ q=got.filter(i=>!seen.includes(i));if(q.length&&!document.querySelector('dialog[open]'))pop(id=>{seen.push(id);put()})}
 function pop(mark){const s=SPOTS.find(x=>x.id===q[0]);if(!s)return;const d=$('pop'),quiet=s.id==='hiroshima',a=D.arr[s.id]||{};d.className=quiet?'q':s.atoms?'a':'';
  const goal=s.id==='soya',start=s.id==='sata';
  d.innerHTML=`<div class="in"><span class="tag">${goal?'日本縦断 3,000km 達成':start?'日本縦断、スタート':s.atoms?'アトムズスポット':'名所'}　${esc(s.pref)}</span><h2>${goal?'宗谷岬に<br>ゴール！！':start?'佐多岬から<br>出発だ！':quiet?`${s.name}に<br>着きました`:`${s.name}に<br>到着！`}</h2><div id="slot"></div><p>${s.text}</p>${a.m?`<p style="font-size:15px">${start?'はじめの一歩':'到着の一歩'}：${esc(nm(a.m))}${goal?'　そして、APEXのみんな':''}</p>`:''}<button id="pb">${quiet?'そっとスタンプをおす':'スタンプをおす！'}</button>${q.length>1?`<button class="sub" id="pskip">のこり${q.length}か所をまとめて受けとる</button>`:''}</div>`;
@@ -403,7 +406,7 @@ $('memdel').onclick=async()=>{if(!G.sure){G.sure=1;$('memdel').textContent='本�
 let icoId=null,im=null,cr={x:0,y:0,z:1};
 function openIco(id){icoId=id;im=null;const m=D.by[id];$('crop').hidden=true;$('icos').hidden=false;$('fpic').value='';$('icoerr').textContent='';const on=!okPic(m.p);
  $('ic1').innerHTML=`<button data-ico="r" aria-label="走る人" aria-pressed="${on&&!(m.i>=0)}">${av({...m,p:'',i:null})}</button>`;
- $('ic2').innerHTML=LOOKS.map((l,i)=>D.tot>0&&D.tot>=l.km||m.i===i?`<button data-ico="${i}" aria-label="${l.name}" aria-pressed="${on&&m.i===i}">${av({c:0,i})}</button>`:'').join('')||'<p class="mute">キャラクターに変身すると、ここからえらべます。</p>';$('dico').showModal()}
+ $('ic2').innerHTML=LOOKS.map((l,i)=>D.tot>0&&D.tot>=l.km||m.i===i?`<button data-ico="${i}" aria-label="${l.name}" aria-pressed="${on&&m.i===i}">${av({c:0,i})}</button>`:'').join('')||'<p class="mute">ご当地ランナーに出会うと、ここからえらべます。</p>';$('dico').showModal()}
 async function saveIco(d){if(await save('members',icoId,d)){$('dico').close();toast('アイコンをかえました')}else $('icoerr').textContent='保存できませんでした。もう一度ためしてください'}
 $('icos').addEventListener('click',e=>{const b=e.target.closest('[data-ico]');if(b)saveIco({p:'',i:b.dataset.ico==='r'?-1:+b.dataset.ico})});
 const cdraw=()=>{const c=$('cv'),x=c.getContext('2d'),W=c.width,s=Math.max(W/im.naturalWidth,W/im.naturalHeight)*cr.z,w=im.naturalWidth*s,h=im.naturalHeight*s;cr.x=Math.max(-(w-W)/2,Math.min((w-W)/2,cr.x));cr.y=Math.max(-(h-W)/2,Math.min((h-W)/2,cr.y));x.fillStyle='#fff';x.fillRect(0,0,W,W);x.imageSmoothingQuality='high';x.drawImage(im,(W-w)/2+cr.x,(W-h)/2+cr.y,w,h)};
