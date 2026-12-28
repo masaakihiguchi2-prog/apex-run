@@ -195,7 +195,7 @@ const FB='https://www.gstatic.com/firebasejs/13.5.1/';
 async function fireStore(cfg,code){
  const{initializeApp,getApps}=await import(FB+'firebase-app.js'),F=await import(FB+'firebase-firestore.js');
  let db;if(getApps().length)db=F.getFirestore();else{const app=initializeApp(cfg);db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});if(window.APEX_EMULATOR)F.connectFirestoreEmulator(db,...window.APEX_EMULATOR)}
- return{watch(cb,er){for(const c of['members','logs'])F.onSnapshot(F.collection(db,'teams',code,c),s=>cb(c,Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),!s.metadata.fromCache),er)},
+ return{watch(cb,er){for(const c of['members','logs'])F.onSnapshot(F.collection(db,'teams',code,c),{includeMetadataChanges:true},s=>cb(c,Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),!s.metadata.fromCache),er)},
  merge:(c,id,data)=>F.setDoc(F.doc(db,'teams',code,c,id),data,{merge:true})}}
 const deep=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])?deep(o[k]||{},b[k]):b[k];return o};
 const memStore=seed=>({watch(cb){this.cb=cb;S=seed;cb('members',S.members,true);cb('logs',S.logs,true)},async merge(c,id,data){this.cb(c,{...S[c],[id]:deep(S[c][id]||{},data)},true)}});
