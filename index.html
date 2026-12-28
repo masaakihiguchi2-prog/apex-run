@@ -35,12 +35,11 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 #over h1{font-size:clamp(15px,4vw,20px);line-height:1.3}
 #tot{font-size:clamp(44px,13vw,92px);line-height:1.05;white-space:nowrap}#tot small{font-size:.36em;margin-left:.12em}
 #where{font-weight:900;font-size:clamp(15px,4vw,20px);line-height:1.45}#next{font-size:15px;line-height:1.5;font-weight:700}#next b{color:var(--yel);font-weight:900}
-#ctl{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#ctl button{background:#fff;color:#10273a}#sndb{display:grid;place-content:center}#ctl .sq{width:44px;padding:0;font-size:22px;line-height:1}
+#ctl{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#ctl button{background:#fff;color:#10273a}#src{position:absolute;left:10px;bottom:6px;font-size:10px;opacity:.6;pointer-events:none}#sndb{display:grid;place-content:center}#ctl .sq{width:44px;padding:0;font-size:22px;line-height:1}
 .pf{fill:var(--land);stroke:var(--landl);stroke-width:.8;vector-effect:non-scaling-stroke}.pf.done{fill:light-dark(#ffe98a,#8d7a2a);stroke:light-dark(#d9b93a,#c7ab3f)}.pf.now{fill:light-dark(#ffc63d,#c49a1c)}
 .rt{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .lb{font-weight:900;fill:light-dark(#10273a,#fff);paint-order:stroke;stroke:light-dark(#fff,#0b2a42);stroke-width:4px;stroke-linejoin:round;font-size:13px}.spot{cursor:pointer}
-.leg1{transform-origin:29px 36px;animation:leg .5s infinite alternate ease-in-out}.leg2{transform-origin:29px 36px;animation:leg .5s infinite alternate-reverse ease-in-out}.arm1{transform-origin:31px 20px;animation:leg .5s infinite alternate-reverse ease-in-out}.arm2{transform-origin:31px 20px;animation:leg .5s infinite alternate ease-in-out}
-.bob{animation:bob .25s infinite alternate ease-in-out}@keyframes leg{from{transform:rotate(38deg)}to{transform:rotate(-38deg)}}@keyframes bob{to{transform:translateY(-3px)}}
+
 .jog,.swim{transform-box:fill-box;transform-origin:50% 94%}.jog{animation:jog .62s linear infinite}@keyframes jog{0%,100%{transform:rotate(-7deg) scale(1.040,.95)}25%{transform:translateY(-7%) rotate(0) scale(.98,1.030)}50%{transform:rotate(7deg) scale(1.040,.95)}75%{transform:translateY(-7%) rotate(0) scale(.98,1.030)}}.swim{transform-origin:62% 50%;animation:swim .36s infinite alternate ease-in-out}@keyframes swim{from{transform:translateY(-3%) rotate(-8deg) skewY(-3deg)}to{transform:translateY(3%) rotate(6deg) skewY(3deg)}}
 .st{display:block;width:100%;aspect-ratio:448/420;background:url(stamps.webp) 0 0/700% 500% no-repeat;position:relative;container-type:inline-size}.st b{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);background:#fff;color:#10273a;border-radius:99px;font-size:7cqw;line-height:1;padding:1.600cqw 4cqw;font-weight:900;white-space:nowrap;box-shadow:0 1px 3px #0b203666}.chs{display:block;width:100%;aspect-ratio:1}.chs i{display:block;width:100%;height:100%;background:url(chars.webp) 0 0/700% 600% no-repeat}
 .hen{transform-origin:34px 20px;animation:hen .7s cubic-bezier(.2,1.500,.4,1)}@keyframes hen{0%{transform:scale(.2) rotate(-300deg)}}#lookn{font-size:15px;font-weight:900;color:var(--yel);line-height:1.5;white-space:nowrap}.still *{animation:none!important}
@@ -51,13 +50,13 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 <div id="hero">
 <svg id="map" role="img" aria-label="日本地図。チームのいまの位置を走る人のマークで表示"></svg>
 <div id="over"><h1>APEX 日本縦断ラン</h1><div id="tot" class="num">0<small>km</small></div><p id="where">読み込み中…</p><p id="lookn"></p><p id="next" class="far"></p></div>
-<div id="ctl"><button class="sq" id="sndb"></button><button class="sq" id="zin" aria-label="地図を大きく">＋</button><button class="sq" id="zout" aria-label="地図を小さく">−</button><button id="zt">いまここ</button></div>
+<span id="src">地図：国土地理院</span><div id="ctl"><button class="sq" id="sndb"></button><button class="sq" id="zin" aria-label="地図を大きく">＋</button><button class="sq" id="zout" aria-label="地図を小さく">−</button><button id="zt">いまここ</button></div>
 </div>
 <div id="barw"><div><div id="bar"></div><div class="row"><span id="pct"></span><span id="pace"></span></div></div></div>
 <style>#under{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){#under{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
 #start{background:var(--yel);color:#2b2200;border-radius:24px;padding:20px;grid-column:1/-1;display:grid;gap:12px}#start .row button{background:#2b2200;color:#fff}
 .run{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.run p{overflow-wrap:anywhere}.run .num{font-size:19px;white-space:nowrap}
-.av{width:48px;height:48px;border-radius:50%;padding:0;flex:none;overflow:hidden;min-height:0;display:block}.av svg{display:block;width:100%;height:100%}
+.av{width:48px;height:48px;border-radius:50%;padding:0;flex:none;overflow:hidden;min-height:0;display:block}.av img,.av i{display:block;width:100%;height:100%;object-fit:cover}.av .rn{background:url(runners.webp) 0 0/1200% 200% no-repeat}.av .ch{background:url(chars.webp) 0 0/700% 600% no-repeat}
 .clap{padding:6px 14px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.clap.on{background:var(--yel);color:#2b2200}
 .arr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.arr .st{width:72px}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}#stats div{line-height:1.3}#stats .num{font-size:clamp(22px,6vw,30px);display:block}
@@ -79,18 +78,18 @@ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px
 .sg .lk{padding:0 0 10px;overflow:hidden;background:light-dark(#e6eff5,#1a3650)}.lk .chs{background:var(--sea);margin-bottom:8px}.lk.off{cursor:default}.lk.off .chs{background:light-dark(#d5e0e8,#24405a)}.lk.off .chs i{filter:brightness(0);opacity:.32}
 .tilt:nth-child(3n) .st{transform:rotate(-5deg)}.tilt:nth-child(3n+1) .st{transform:rotate(3deg)}</style>
 <div id="sth"><div class="wrap"><h1 style="font-size:20px">スタンプ帳</h1><p class="num" id="stn"></p></div></div>
-<div class="wrap"><h2>アトムズスポット</h2><div class="sg" id="sga"></div><h2 style="margin-top:40px">名所</h2><div class="sg" id="sgm"></div><h2 style="margin-top:40px">変身ずかん　<span id="lkn"></span></h2><p class="mute">新しい都道府県に入ると、ご当地の姿に変身します。</p><div class="sg" id="sgl"></div></div></section>
+<div class="wrap"><h2>アトムズスポット</h2><div class="sg" id="sga"></div><h2 style="margin-top:40px">名所</h2><div class="sg" id="sgm"></div><h2 style="margin-top:40px">変身ずかん　<span id="lkn"></span></h2><div class="sg" id="sgl"></div></div></section>
 
 <section id="v-members" hidden><style>
 #mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}.mc{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;text-align:start;border-radius:22px;padding:14px;width:100%}.mc .av{width:60px;height:60px}.mc b{font-size:17px;font-weight:900;overflow-wrap:anywhere}.mc .num{font-size:22px;line-height:1.3}</style>
 <div class="wrap"><div class="row" style="justify-content:space-between"><h1 style="font-size:28px">APEXのメンバー</h1><button id="addm" class="go">メンバーを追加</button></div><p id="mcount" class="mute"></p><div id="mg"></div></div></section>
 
 <section id="v-me" hidden><style>
-#ph{color:#fff}#ph .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}#ph .av{width:clamp(96px,26vw,150px);height:auto;aspect-ratio:1;background:#fff!important}#ph h1{font-size:clamp(24px,6vw,38px);line-height:1.2;overflow-wrap:anywhere}#ph .num{font-size:clamp(34px,10vw,60px);line-height:1.1}
+#ph{color:#fff}#ph .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}#ph .av{width:clamp(96px,26vw,150px);height:auto;aspect-ratio:1;box-shadow:0 0 0 4px #fff}#ph .pbtn{background:none;padding:0;min-height:0;border-radius:50%;position:relative;display:block}#ph .pbtn span:last-child{position:absolute;right:-4px;bottom:-2px;background:#fff;color:#10273a;border-radius:99px;font-size:13px;padding:4px 10px;font-weight:900;box-shadow:0 1px 4px #0006}#ph h1{font-size:clamp(24px,6vw,38px);line-height:1.2;overflow-wrap:anywhere}#ph .num{font-size:clamp(34px,10vw,60px);line-height:1.1}
 #wk{display:flex;gap:6px;align-items:flex-end;height:170px;margin-top:14px;border-bottom:2px solid var(--line)}#wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;font-weight:700}#wk i{display:block;width:100%;max-width:46px;border-radius:8px 8px 0 0;min-height:2px}#wkl{display:flex;gap:6px}#wkl span{flex:1;text-align:center;font-size:13px;color:var(--mute)}
 .two{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}@media(min-width:800px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}.pick button{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:18px;text-align:start}</style><div id="me"></div></section>
-<footer class="wrap mute">名所までの距離は「APEXで走る日本縦断 3,000km」の計画表どおりです。計画表にないアトムズスポットは、前後の名所の間に組み込んでいます。<br>地図：地球地図日本（国土地理院）を加工して作成</footer>
+
 </main>
 
 <nav><style>
@@ -105,6 +104,7 @@ dialog{border:0;border-radius:28px;padding:22px;width:min(480px,calc(100vw - 24p
 #gls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#gls button{border-radius:16px;padding:8px 12px;text-align:start;line-height:1.35}#gls b{display:block;font-weight:900}#gls small{font-size:13px;font-weight:500}#gls button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dots{display:inline-flex;gap:5px;vertical-align:middle}.dots i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mute)}.dots i.on{background:var(--yel);box-shadow:inset 0 0 0 2px light-dark(#8a6d00,#ffe98a)}
 #goal{border-radius:24px;padding:18px 20px;background:light-dark(#fff3b8,#3a3512);margin-bottom:32px}#goal .num{font-size:clamp(24px,6.500vw,34px);line-height:1.25}#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 10px;max-width:560px}#days div{text-align:center;font-size:13px;font-weight:700}#days i{display:grid;place-content:center;aspect-ratio:1;border-radius:50%;border:2px dashed light-dark(#b39a3a,#8a7c3a);font-style:normal;font-size:14px;margin-bottom:3px}#days i.some{border-style:solid;background:light-dark(#fff,#201d08)}#days i.ok{border:0;background:var(--red);color:#fff;font-weight:900}#days .now{text-decoration:underline;text-underline-offset:3px}
+#crop canvas{display:block;width:min(260px,66vw);aspect-ratio:1;border-radius:50%;margin:auto;touch-action:none;cursor:grab;background:var(--line)}#zm{padding:0;border:0;min-height:44px;accent-color:var(--red)}.filebtn{background:var(--red);color:#fff;border-radius:99px;min-height:50px;display:grid;place-content:center;cursor:pointer;position:relative}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;height:100%}.filebtn:focus-within{outline:3px solid var(--yel);outline-offset:2px}.ics{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.ics button{padding:0;min-height:0;border-radius:50%;background:none}.ics .av{width:62px;height:62px}.ics button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
 #pop{width:min(440px,calc(100vw - 24px));text-align:center;overflow:hidden auto;padding:0;background:var(--yel);color:#2b2200}#pop.a{background:#e8391d;color:#fff}#pop.q{background:#dfe8f2;color:#25344a}#pop .in{padding:26px 22px 22px;position:relative;z-index:2;display:grid;gap:10px;justify-items:center}#pop h2{font-size:clamp(26px,7.500vw,34px);line-height:1.2}#pop .tag{font-weight:900;font-size:16px}#pop p{font-weight:700;line-height:1.65}#pop button{background:#10273a;color:#fff;font-size:18px;font-weight:900;min-height:54px;padding:8px 30px}#pop .sub{background:none;color:inherit;font-size:15px;min-height:44px;text-decoration:underline}
 #slot{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;background:#fff;position:relative;box-shadow:inset 0 0 0 4px #10273a22}#slot::before{content:"スタンプ";position:absolute;inset:0;display:grid;place-content:center;color:#10273a66;font-weight:900}#slot.on{background:none;box-shadow:none}#slot.on::before{content:none}#slot .st{animation:slam .5s cubic-bezier(.2,1.600,.4,1) both;--paper:#fff}@keyframes slam{0%{transform:scale(2.600) rotate(-24deg);opacity:0}55%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-6deg)}}
 #pop.q #slot .st{animation:fade 1.200s both}@keyframes fade{from{opacity:0}}
@@ -120,10 +120,14 @@ dialog{border:0;border-radius:28px;padding:22px;width:min(480px,calc(100vw - 24p
 <p id="logerr" class="err" role="alert"></p><div class="row act"><button class="go" style="flex:1" id="logok">記録する</button><button type="button" class="ghost" data-close>やめる</button></div></form></dialog>
 <dialog id="dmem" aria-label="メンバー"><form id="fmem" novalidate><h2 id="memt">メンバーを追加</h2><label>名前（ニックネームでOK）<input id="nami" maxlength="12" autocomplete="off"></label>
 <div><span class="lab">おとな・こども</span><div class="seg" id="kids"><button type="button" data-k="0">おとな</button><button type="button" data-k="1">こども</button></div></div>
-<div><span class="lab">ウェアの色</span><div class="cols" id="cols"></div></div><div><span class="lab">じぶんの目標距離</span><p class="mute">学年はめやすです。すきなものを選んでOK、あとから変えられます。</p><div id="gls"></div>
+<div><span class="lab">ウェアの色</span><div class="cols" id="cols"></div></div><div><span class="lab">じぶんの目標距離</span><div id="gls"></div>
 <div id="gcus" class="row" hidden style="margin-top:10px;flex-wrap:nowrap"><label style="flex:1">1回（km）<input id="gki" inputmode="decimal" autocomplete="off"></label><label style="flex:1">週に何日<input id="gdi" inputmode="numeric" autocomplete="off"></label></div></div>
 <button type="button" id="memdel" class="ghost" hidden>このメンバーを外す</button><p id="memerr" class="err" role="alert"></p>
 <div class="row act"><button class="go" style="flex:1">保存する</button><button type="button" class="ghost" data-close>やめる</button></div></form></dialog>
+<dialog id="dico" aria-label="アイコンをかえる"><div class="gap"><h2>アイコンをかえる</h2>
+<div id="crop" hidden><canvas id="cv" width="300" height="300" aria-label="写真の位置。指で動かせます"></canvas><label style="margin-top:12px">大きさ<input type="range" id="zm" min="1" max="4" step="0.01" value="1"></label><div class="row" style="margin-top:12px"><button class="go" id="picok" style="flex:1">この写真にする</button><button class="ghost" id="picno">えらび直す</button></div></div>
+<div id="icos"><label class="filebtn">写真をえらぶ<input type="file" id="fpic" accept="image/*"></label><span class="lab" style="margin-top:18px">走る人</span><div id="ic1" class="ics"></div><span class="lab" style="margin-top:14px">出会ったキャラクター</span><div id="ic2" class="ics"></div></div>
+<p id="icoerr" class="err" role="alert"></p><button class="ghost" data-close>とじる</button></div></dialog>
 <dialog id="dspot" aria-label="スポットの紹介"><div id="spotin" class="gap" style="justify-items:center;text-align:center"></div></dialog>
 <dialog id="pop" aria-label="到着のお祝い"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -148,18 +152,22 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 SPOTS.forEach(s=>s.km=GEO.km[s.id]);
 
 // ===== 走る人の絵 =====
-const body=(c,kid,skin='#f2b98d')=>`<g transform="translate(0 5)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="arm2"><path stroke="${skin}" stroke-width="5" d="M29 21l-6 5-4-3"/></g><g class="leg2"><path stroke="${skin}" stroke-width="6" d="M28 36l-5 6-5 0"/><path stroke="#fff" stroke-width="6" d="M17 42l-1 4"/></g><g class="leg1"><path stroke="${skin}" stroke-width="6" d="M30 36l5 5-1 5"/><path stroke="#fff" stroke-width="6" d="M34 47h4"/></g><path stroke="#22364a" stroke-width="10" d="M29.500 33l-.5 4"/><path stroke="${c}" stroke-width="12" d="M32 20l-2.500 11"/><g class="arm1"><path stroke="${skin}" stroke-width="5" d="M32 21l4 6 6-3"/></g></g><circle cx="36" cy="${kid?7:8}" r="${kid?9.500:8}" fill="${skin}"/><path fill="#3a2a20" d="M${kid?'26.500 8a9.500 10 0 0 1 17-6q-8 1-10 5-3 5-7 1z':'28 9a8 8.500 0 0 1 14.500-5.500q-7 1-8.500 4.500-3 5-6 1z'}"/><path stroke="${c}" stroke-width="3" fill="none" d="M27.500 6.500q8 1 16-2.500"/></g>`;
-const av=(m,cls='')=>`<span class="av ${cls}" style="background:${col(m)}22"><svg viewBox="-8 -10 72 72" aria-hidden="true">${body(col(m),m?.k)}</svg></span>`;
+// アイコン：写真 → 選んだキャラクター → 走る人（runners.webp 横12色×おとな/こども）の順
+const okPic=p=>typeof p==='string'&&p.length<90000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
+const pic=m=>okPic(m?.p)?`<img src="${m.p}" alt="">`:m?.i>=0&&Number.isInteger(m.i)&&LOOKS[m.i]?`<i class="ch" style="background-position:${m.i%7/6*100}% ${(m.i/7|0)/5*100}%"></i>`:`<i class="rn" style="background-position:${(COLORS[m?.c]?m.c:10)/11*100}% ${m?.k?100:0}%"></i>`;
+const bgc=m=>m?.i>=0&&LOOKS[m.i]&&!okPic(m.p)?'var(--sea)':`color-mix(in srgb,${col(m)} 20%,#fff)`;
+const av=(m,cls='')=>`<span class="av ${cls}" style="background:${bgc(m)}">${pic(m)}</span>`;
 const col=m=>COLORS[m?.c]||'#54677a';
 
 // ===== データ =====
 let S={members:{},logs:{}},store=null,live=false,demo=false,D=null,view='map',pid=null,feedN=12;
 let me=ls.get('me',null);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function derive(){
+// スタート前の記録は「練習」。1/1になると自動で数えなくなり、0kmから始まる
+function derive(){const real1=!demo&&today()>=START;
  const M=Object.entries(S.members).map(([id,m])=>({...m,id,n:String(m.n??'？')})).sort((a,b)=>(a.t||0)-(b.t||0));
  const by=Object.fromEntries(M.map(m=>[m.id,m])),runs=[];
- for(const[doc,l]of Object.entries(S.logs))for(const[id,r]of Object.entries(l.r||{})){const k=Number(r.k);if(r.x||!(k>0)||!/^\d{4}-\d\d-\d\d$/.test(r.d))continue;runs.push({...r,k,id,doc,m:l.m})}
+ for(const[doc,l]of Object.entries(S.logs))for(const[id,r]of Object.entries(l.r||{})){const k=Number(r.k);if(r.x||!(k>0)||!/^\d{4}-\d\d-\d\d$/.test(r.d)||(real1&&r.d<START))continue;runs.push({...r,k,id,doc,m:l.m})}
  runs.sort((a,b)=>(a.t||0)-(b.t||0)||(a.id<b.id?-1:1));
  let tot=0,i=0;const arr={},per={};
  for(const r of runs){tot+=r.k;per[r.m]=(per[r.m]||0)+r.k;while(i<SPOTS.length&&tot+1e-6>=SPOTS[i].km){arr[SPOTS[i].id]={d:r.d,m:r.m};i++}}
@@ -236,20 +244,20 @@ $('zin').onclick=zb(.6);$('zout').onclick=zb(1.660);
 let lastW=0;const ro=new ResizeObserver(()=>{const w=$('map').clientWidth;if(!w)return;vb=zoom?nearBox(shown):fullBox();lastW=w;draw()});ro.observe($('map'));
 
 // ===== 表示 =====
-const avb=m=>`<button class="av" data-p="${esc(m?.id)}" aria-label="${esc(m?.n)}のページ" style="background:${col(m)}22"><svg viewBox="-8 -10 72 72" aria-hidden="true">${body(col(m),m?.k)}</svg></button>`;
+const avb=m=>`<button class="av" data-p="${esc(m?.id)}" aria-label="${esc(m?.n)}のページ" style="background:${bgc(m)}">${pic(m)}</button>`;
 const claps=r=>Object.entries(r.h||{}).filter(([,v])=>v).map(([k])=>k);
 const runRow=(r,own)=>{const c=claps(r),m=D.by[r.m];return `<div class="run">${avb(m||{id:r.m,n:'？'})}<div><p><b>${esc(nm(r.m))}</b> <span class="mute">${jd(r.d)}</span></p>${r.c?`<p>${esc(r.c)}</p>`:''}<div class="row" style="margin-top:4px">${own?`<button class="clap" data-edit="${esc(r.id)}">なおす</button><button class="clap" data-del="${esc(r.id)}">けす</button>${c.length?`<span class="mute">応援 ${c.map(x=>esc(nm(x))).join('、')}</span>`:''}`:`<button class="clap ${c.includes(me)?'on':''}" data-clap="${esc(r.id)}" aria-pressed="${c.includes(me)}">ナイスラン！${c.length?` ${c.length}`:''}</button>`}</div></div><span class="num">${f1(r.k)}km</span></div>`};
 let prev=null,timer;
 function render(first){D=derive();const t=D.tot,nx=SPOTS[D.n],n=D.act.length,now=today();
  $('tot').innerHTML=`${f1(t)}<small>km</small>`;const sg=segAt(t);
  $('where').textContent=!store?'読み込み中…':t<=0?'スタート地点、佐多岬にいます':t>=GOAL?'宗谷岬にゴール！':sg==='津軽海峡'?'津軽海峡をわたっています':`いま、${sg}を走っています`;
- const left=nx?r2(nx.km-t):0;$('next').innerHTML=!store?'':t<=0?`スタートは${jd(START)}`:nx?`${nx.name}まで <b>あと${f1(left)}km</b>${n>1?`<br>${n}人で走れば1人${f1(Math.max(.1,Math.ceil(left/n*10)/10))}km`:''}`:'3,000km、みんなで走りきった！';
+ const left=nx?r2(nx.km-t):0;$('next').innerHTML=!store?'':t<=0&&now<START?`スタートは${jd(START)}`:nx?`${nx.name}まで <b>あと${f1(left)}km</b>${n>1?`<br>${n}人で走れば1人${f1(Math.max(.1,Math.ceil(left/n*10)/10))}km`:''}`:'3,000km、みんなで走りきった！';
  let acc=0;$('bar').innerHTML=D.M.filter(m=>D.per[m.id]).map(m=>`<i title="${esc(m.n)} ${f1(D.per[m.id])}km" style="width:${Math.max(0,Math.min(100-acc,D.per[m.id]/GOAL*100))}%;background:${col(m)}"></i>`).join('');
  $('pct').textContent=t>=GOAL?'3,000km達成！':`ゴールの宗谷岬まで あと${f1(GOAL-t)}km`;
  const wp=PLAN.find(w=>now>=w.s&&now<=w.t),due=now<START?0:wp?wp.from+(wp.km-wp.from)*(days(wp.s,now)+1)/(days(wp.s,wp.t)+1):GOAL,df=t-due;
- $('pace').textContent=now<START&&!demo?`スタートまで あと${days(now,START)}日`:demo||t>=GOAL||now<START?'':df>=0?`予定より ${f1(df)}km先にいます`:`予定の位置まで ${f1(-df)}km`;
- const empty=live&&!demo&&(!n||now<START||!D.runs.length);$('start').hidden=!empty;
- if(empty)$('start').innerHTML=`<h2>${!n?'まずはメンバーを登録しよう':now<START?`${jd(START)}、佐多岬からスタート！`:'最初の1kmを記録しよう'}</h2><p>${!n?'おとなもこどもも、ひとりずつ自分のページと目標距離をもてます。':`いま${n}人が登録ずみ。${jd(END)}に宗谷岬へゴールするには、チームで1日およそ16km、24人なら1人1日0.7kmくらいです。`}</p><div class="row"><button data-act="add">メンバーを追加</button><button data-act="demo">おためしで動きを見る</button></div>`;
+ $('pace').textContent=now<START&&!demo?`練習中　スタートまで あと${days(now,START)}日`:demo||t>=GOAL||now<START?'':df>=0?`予定より ${f1(df)}km先にいます`:`予定の位置まで ${f1(-df)}km`;
+ const empty=live&&!demo&&(!n||!D.runs.length);$('start').hidden=!empty;
+ if(empty)$('start').innerHTML=`<h2>${!n?'まずはメンバーを登録しよう':now<START?'練習で記録してみよう':'最初の1kmを記録しよう'}</h2><p>${!n?'おとなもこどもも、ひとりずつ自分のページと目標距離をもてます。':now<START?`いまは練習期間です。${jd(START)}になると、練習の記録は自動で外れて0kmからスタートします。`:`いま${n}人が登録ずみ。${jd(END)}に宗谷岬へゴールするには、チームで1日およそ16km、24人なら1人1日0.7kmくらいです。`}</p><div class="row"><button data-act="add">メンバーを追加</button><button data-act="demo">おためしで動きを見る</button></div>`;
  const rec=[...D.runs].reverse();$('feed').innerHTML=rec.slice(0,feedN).map(r=>runRow(r)).join('')||'<p class="mute" style="padding:16px 0">まだ記録はありません。走ったら「走った！」から記録してください。</p>';$('more').hidden=rec.length<=feedN;
  const wk=iso(new Date(Date.now()-6*864e5)),w=D.runs.filter(r=>r.d>=wk&&r.d<=now);
  const prefs=new Set(GEO.seg.filter(s=>s[0]<=t&&t>0&&s[1]!=='津軽海峡').map(s=>s[1])).size;
@@ -277,15 +285,15 @@ let pend=false;
 function move(){const t=Math.min(D.tot,GOAL);if(view!=='map'){posAt(t);if(zoom)vb=nearBox(shown);draw();setTimeout(()=>celebrate(),600)}else glide(t,zoom?'follow':fullBox(),()=>celebrate())}
 $('dlog').addEventListener('close',()=>{if(pend){pend=false;move()}});
 function goalCard(m){const w=week(m);if(!w.g)return `<div id="goal"><h2>じぶんの目標距離</h2><p style="margin:4px 0 12px">1km×週4日など、自分にあう目標をえらべます。</p><button class="go" data-editm="${esc(m.id)}">目標をえらぶ</button></div>`;
- const td=today(),soon=!demo&&td<START,l=w.need-w.n;
- return `<div id="goal"><div class="row" style="justify-content:space-between"><h2>今週の目標　${w.g.k}km × ${w.need<w.g.d?`${w.need}日（スタートの週）`:`週${w.g.d}日`}</h2><button class="ghost" data-editm="${esc(m.id)}">目標をかえる</button></div><div id="days">${w.ds.map((d,i)=>`<div class="${d===td?'now':''}"><i class="${w.ok[i]?'ok':w.km[i]?'some':''}">${w.km[i]?f1(w.km[i]):''}</i>${'月火水木金土日'[i]}</div>`).join('')}</div><p class="num">${soon?`${jd(START)}からスタート！`:w.done?'今週の目標、達成！':w.n?`あと${l}日で達成！`:`まずは${w.g.k}km、走ってみよう`}</p><p class="mute">今週の合計 ${f1(w.sum)}km${w.done||soon?'':`　1日に${w.g.k}km走ると赤い丸がつきます`}</p></div>`}
+ const td=today(),l=w.need-w.n;
+ return `<div id="goal"><div class="row" style="justify-content:space-between"><h2>今週の目標　${w.g.k}km × ${w.need<w.g.d?`${w.need}日（スタートの週）`:`週${w.g.d}日`}</h2><button class="ghost" data-editm="${esc(m.id)}">目標をかえる</button></div><div id="days">${w.ds.map((d,i)=>`<div class="${d===td?'now':''}"><i class="${w.ok[i]?'ok':w.km[i]?'some':''}">${w.km[i]?f1(w.km[i]):''}</i>${'月火水木金土日'[i]}</div>`).join('')}</div><p class="num">${w.done?'今週の目標、達成！':w.n?`あと${l}日で達成！`:`まずは${w.g.k}km、走ってみよう`}</p><p class="mute">今週の合計 ${f1(w.sum)}km</p></div>`}
 function drawMe(){const id=pid||me,m=D.by[id];
- if(!m){$('me').innerHTML=`<div class="wrap"><h1 style="font-size:28px">あなたはだれ？</h1><p class="mute">えらぶと、このスマホでは自分のページがすぐ開きます。</p><div class="pick">${D.act.map(x=>`<button data-iam="${esc(x.id)}">${av(x)}<b>${esc(x.n)}</b></button>`).join('')}</div><button class="go" data-act="add" style="margin-top:18px">メンバーを追加</button></div>`;return}
+ if(!m){$('me').innerHTML=`<div class="wrap"><h1 style="font-size:28px">あなたはだれ？</h1><div class="pick">${D.act.map(x=>`<button data-iam="${esc(x.id)}">${av(x)}<b>${esc(x.n)}</b></button>`).join('')}</div><button class="go" data-act="add" style="margin-top:18px">メンバーを追加</button></div>`;return}
  const rs=D.runs.filter(r=>r.m===id),k=D.per[id]||0,solo=[...SPOTS].reverse().find(s=>s.km<=k&&s.km>0),cl=rs.reduce((a,r)=>a+claps(r).length,0),st=SPOTS.filter(s=>D.arr[s.id]?.m===id);
  const mon=d=>{const x=dt(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)},ws=[];for(let i=7;i>=0;i--){const x=dt(mon(today()));x.setDate(x.getDate()-7*i);ws.push(iso(x))}
  const vals=ws.map(w=>rs.filter(r=>mon(r.d)===w).reduce((a,r)=>a+r.k,0)),mx=Math.max(1,...vals);
- $('me').innerHTML=`<div id="ph" style="background:color-mix(in srgb,${col(m)} 78%,#10273a)"><div class="wrap">${av(m)}<div><h1>${esc(m.n)}</h1><div class="num">${f1(k)}km</div><p><b>${rs.length}回走った　もらった応援 ${cl}</b></p></div></div></div>
- <div class="wrap"><div class="row" style="margin-bottom:28px"><button class="go" data-logfor="${esc(id)}">${id===me?'走った！を記録':esc(m.n)+'の記録をつける'}</button><button data-editm="${esc(id)}">名前と色をかえる</button>${id===me?'<button class="ghost" data-act="switch">べつの人にきりかえる</button>':`<button class="ghost" data-iam="${esc(id)}">これは自分です</button>`}</div>
+ $('me').innerHTML=`<div id="ph" style="background:color-mix(in srgb,${col(m)} 78%,#10273a)"><div class="wrap"><button class="pbtn" data-icon="${esc(id)}" aria-label="アイコンをかえる">${av(m)}<span>かえる</span></button><div><h1>${esc(m.n)}</h1><div class="num">${f1(k)}km</div><p><b>${rs.length}回走った　もらった応援 ${cl}</b></p></div></div></div>
+ <div class="wrap"><div class="row" style="margin-bottom:28px"><button class="go" data-logfor="${esc(id)}">${id===me?'走った！を記録':esc(m.n)+'の記録をつける'}</button><button data-icon="${esc(id)}">アイコンをかえる</button><button data-editm="${esc(id)}">名前と色をかえる</button>${id===me?'<button class="ghost" data-act="switch">べつの人にきりかえる</button>':`<button class="ghost" data-iam="${esc(id)}">これは自分です</button>`}</div>
  ${goalCard(m)}<div class="two"><div><h2>週ごとの距離</h2><div id="wk">${vals.map(v=>`<div>${v?f1(v):''}<i style="height:${v/mx*78}%;background:${v?col(m):'var(--line)'}"></i></div>`).join('')}</div><div id="wkl">${ws.map(w=>`<span>${dt(w).getMonth()+1}/${dt(w).getDate()}</span>`).join('')}</div>
  <h2 style="margin-top:32px">チームのなかで</h2><p>${k?`${esc(m.n)}の${f1(k)}kmのおかげで、APEXは${f1(D.tot)}kmまで来ました。${solo?`ひとりの分だけでも、佐多岬から${solo.name}まで届いています。`:''}`:'最初の1kmが、チームを北へ進めます。'}</p>${st.length?`<p style="margin-top:12px"><b>到着の一歩を決めたスポット</b></p><div class="sg">${st.map(s=>`<button class="tilt" data-s="${s.id}">${stampSVG(s,dot(D.arr[s.id].d))}</button>`).join('')}</div>`:''}</div>
  <div><h2>記録</h2>${[...rs].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.t-a.t).map(r=>runRow(r,true)).join('')||'<p class="mute" style="padding:12px 0">まだ記録はありません。</p>'}</div></div></div>`}
@@ -300,14 +308,14 @@ const SND={
  ok:s=>{s.n(784,0,.14,.3);s.n(1047,.1,.3,.3)},
  // 県をこえて変身
  hen:s=>{[523,659,784,1047,1319].forEach((f,i)=>s.n(f,i*.055,.16,.2,'sine'));s.bell(2093,.3,.5,.1)},
- // 名所に到着：手拍子つきのマーチ → 歓声
- spot:s=>{const b=.2;s.mel([[784,1],[784,1],[784,1],[1047,2],[784,1],[1047,1],[1319,1],[1568,3],[1319,1],[1568,5]],b);s.beat(0,17,b);s.bass([262,262,349,392,262],0,b*4);s.chord([523,659,784],b*12,1.200);s.crash(b*12);s.cheer(b*11.500,2.300,.5);s.whistle(b*13);s.claps(b*13,16,.3)},
- // アトムズスポットに到着：もっと長く、転調して、きらきら
- atoms:s=>{const b=.19;s.roll(0,.4);s.mel([[784,1],[1047,1],[1319,1],[1568,3],[1319,1],[1568,1],[1760,2],[1568,1],[1319,1],[1397,1],[1568,1],[1760,1],[1976,1],[2093,6]],b,.35);s.beat(.35,22,b);s.bass([262,262,349,262,349,392],.35,b*4);const e=.35+b*16;s.chord([523,659,784,1047],e,1.500);s.crash(.35);s.crash(e);s.cheer(e-.3,3,.6);s.whistle(e+.2);s.whistle(e+.95);s.claps(e+.2,26,.32);for(let i=0;i<16;i++)s.bell([2093,2637,3136,3951,4186][i%5],e+i*.08,.7,.07)},
- // スタンプをポンッ：クラッカーと歓声
- stamp:s=>{s.drum(.24,1.800);s.noise(.24,.09,.5,900);s.pop(.42);s.pop(.62);s.pop(.74);s.crash(.42);s.mel([[1047,1],[1319,1],[1568,1],[2093,4]],.1,.42);s.chord([523,659,784,1047],.72,.7);[2093,2637,3136,4186,3136,4186].forEach((f,i)=>s.bell(f,.8+i*.08,.8,.1));s.cheer(.5,2.200,.55);s.claps(.75,20,.32);s.whistle(1)},
- // ゴール！：花火と大歓声
- goal:s=>{const b=.2;s.roll(0,.6);const o=.55;s.mel([[1047,1],[1047,1],[1047,1],[1047,3],[831,3],[932,3],[1047,2],[932,1],[1047,5],[1319,1],[1397,1],[1568,3],[1397,1],[1319,1],[1397,1],[1568,1],[1760,1],[1976,1],[2093,10]],b,o);s.beat(o,40,b);s.bass([262,208,233,262,262,349,392,262,262],o,b*4);const e=o+b*32;s.chord([523,659,784],o+b*15,.9);s.chord([523,659,784,1047],e,2.400);for(const t of[o,o+b*15,e,e+1.200])s.crash(t);[1.200,2.300,3.500,4.700,e,e+.5,e+1,e+1.500,e+2.100].forEach(t=>s.boom(t));s.cheer(o+b*14,2.500,.45);s.cheer(e-.3,4.600,.75);s.claps(e,46,.36);for(const t of[e+.3,e+1.100,e+1.900])s.whistle(t);for(let i=0;i<30;i++)s.bell([2093,2637,3136,3520,4186][i*3%5],e+i*.09,.7,.06)},
+ // 名所に到着（約2.4秒）：かけ足のファンファーレ＋歓声
+ spot:s=>{const b=.115;s.crash(0);s.mel([[784,1],[1047,1],[1319,1],[1568,2],[1319,1],[1568,4]],b);s.beat(0,8,b);s.chord([523,659,784,1047],b*6,.7);s.bass([262,392],0,b*4);s.crash(b*6);s.cheer(.35,1.900,.6);s.whistle(b*7);s.claps(b*7,11,.34)},
+ // アトムズスポットに到着（約3秒）：さらにきらきら
+ atoms:s=>{const b=.115;s.crash(0);s.mel([[1047,1],[1319,1],[1568,1],[1760,2],[1568,1],[1760,1],[1976,1],[2093,5]],b);s.beat(0,12,b);s.bass([262,349,392],0,b*4);s.chord([523,659,784,1047],b*8,.95);s.crash(b*8);s.cheer(.5,2.300,.7);s.whistle(b*9);s.whistle(b*9+.55);s.claps(b*9,14,.36);for(let i=0;i<12;i++)s.bell([2093,2637,3136,3951,4186][i%5],b*8+i*.07,.55,.08)},
+ // スタンプをポンッ（約1.5秒）：クラッカー3連発と歓声
+ stamp:s=>{s.drum(.24,1.800);s.noise(.24,.09,.5,900);s.pop(.36);s.pop(.47);s.pop(.56);s.crash(.36);s.mel([[1047,1],[1319,1],[1568,1],[2093,2]],.075,.36);s.chord([523,784,1047],.58,.38);[2093,2637,3136,4186].forEach((f,i)=>s.bell(f,.6+i*.06,.45,.1));s.cheer(.34,1.200,.65);s.claps(.55,8,.36)},
+ // ゴール！（約6秒）：花火と大歓声
+ goal:s=>{const b=.13;s.roll(0,.3);const o=.28;s.mel([[1047,1],[1047,1],[1047,1],[1319,2],[1175,1],[1319,1],[1568,3],[1397,1],[1568,1],[1760,1],[1976,1],[2093,9]],b,o);s.beat(o,22,b);s.bass([262,262,349,392],o,b*4);const e=o+b*14;s.chord([523,659,784,1047],e,1.700);for(const t of[o,o+b*7,e,e+1])s.crash(t);[.95,1.600,e,e+.45,e+.9,e+1.400,e+2].forEach(t=>s.boom(t));s.cheer(e-.6,4.200,.8);s.claps(e,32,.38);for(const t of[e+.2,e+.85,e+1.500])s.whistle(t);for(let i=0;i<22;i++)s.bell([2093,2637,3136,3520,4186][i*3%5],e+i*.09,.6,.07)},
  // 原爆ドーム：しずかな鐘をひとつ
  quiet:s=>{[[196,.3,5],[392.500,.13,4],[540,.09,3],[787,.05,2.200],[1062,.025,1.500]].forEach(([f,v,d])=>s.bell(f,0,d,v))},
  soft:s=>{s.bell(523,0,2,.1);s.bell(784,.18,2.200,.07)}
@@ -341,7 +349,7 @@ $('sndb').onclick=()=>{sndOn=!sndOn;ls.set('snd',sndOn);drawSnd();toast(sndOn?'�
 
 // ===== お祝いポップアップ =====
 let q=[];
-function celebrate(fresh){if(!live)return;const key=demo?'dseen':'seen';let seen=demo?(S.seen||=[]):ls.get(key,null);const got=SPOTS.slice(0,D.n).map(s=>s.id);
+function celebrate(fresh){if(!live)return;const key=demo?'dseen':today()<START?'seenp':'seen';let seen=demo?(S.seen||=[]):ls.get(key,null);const got=SPOTS.slice(0,D.n).map(s=>s.id);
  if(seen===null){seen=got.slice(0,-1)}
  seen=seen.filter(i=>got.includes(i));const put=()=>demo?S.seen=seen:ls.set(key,seen);put();
  q=got.filter(i=>!seen.includes(i));if(q.length&&!$('pop').open&&!$('dlog').open)pop(id=>{seen.push(id);put()})}
@@ -370,7 +378,7 @@ const bump=d=>()=>{$('kmi').value=Math.max(0,r2((kmv()||0)+d))||'';F.sure=0};$('
 let busy=false;
 $('flog').onsubmit=async e=>{e.preventDefault();if(busy)return;const k=r2(kmv()),d=$('dati').value,c=$('comi').value.trim(),er=m=>$('logerr').textContent=m;
  if(!F.who.length)return er('走った人をえらんでください');if(!(k>0))return er('距離を数字で入れてください（例：3.5）');if(k>200)return er('200kmより長い記録は入れられません');if(!d)return er('走った日をえらんでください');
- if(!demo&&d<START)return er(`記録できるのは${jd(START)}のスタートからです。動きは「おためし」で見られます`);if(d>today()&&!demo)return er('まだ来ていない日は記録できません');
+ if(!demo&&d<START&&today()>=START)return er(`${jd(START)}より前の日は記録できません`);if(d>today()&&!demo)return er('まだ来ていない日は記録できません');
  if(k>45&&!F.sure){F.sure=1;return er(`1人${f1(k)}kmでまちがいなければ、もう一度おしてください`)}
  busy=true;$('logok').disabled=true;let ok=true;const pre=new Set(D.act.filter(m=>week(m).done).map(m=>m.id));
  if(F.edit){const r=F.edit,nd=docId(r.m,d);ok=await save('logs',nd,{m:r.m,r:{[r.id]:{k,d,c,t:r.t||Date.now(),h:r.h||{},x:0}}});if(ok&&nd!==r.doc)ok=await save('logs',r.doc,{r:{[r.id]:{x:1}}})}
@@ -389,6 +397,20 @@ $('fmem').onsubmit=async e=>{e.preventDefault();if(busy)return;const n=$('nami')
  busy=true;const id=G.id||uid(),ok=await save('members',id,{n,c:G.c,k:G.k,g,...(G.id?{}:{t:Date.now(),x:0})});busy=false;if(ok){$('dmem').close();toast(G.id?'保存しました':`${n}さん、ようこそAPEXへ！`)}};
 $('memdel').onclick=async()=>{if(!G.sure){G.sure=1;$('memdel').textContent='本当に外す（走った距離はチームに残ります）';return}if(await save('members',G.id,{x:1})){if(me===G.id){me=null;if(!demo)ls.set('me',null)}$('dmem').close();show('members')}};
 
+// ===== アイコン =====
+let icoId=null,im=null,cr={x:0,y:0,z:1};
+function openIco(id){icoId=id;im=null;const m=D.by[id];$('crop').hidden=true;$('icos').hidden=false;$('fpic').value='';$('icoerr').textContent='';const on=!okPic(m.p);
+ $('ic1').innerHTML=`<button data-ico="r" aria-label="走る人" aria-pressed="${on&&!(m.i>=0)}">${av({...m,p:'',i:null})}</button>`;
+ $('ic2').innerHTML=LOOKS.map((l,i)=>D.tot>0&&D.tot>=l.km||m.i===i?`<button data-ico="${i}" aria-label="${l.name}" aria-pressed="${on&&m.i===i}">${av({c:0,i})}</button>`:'').join('')||'<p class="mute">キャラクターに変身すると、ここからえらべます。</p>';$('dico').showModal()}
+async function saveIco(d){if(await save('members',icoId,d)){$('dico').close();toast('アイコンをかえました')}else $('icoerr').textContent='保存できませんでした。もう一度ためしてください'}
+$('icos').addEventListener('click',e=>{const b=e.target.closest('[data-ico]');if(b)saveIco({p:'',i:b.dataset.ico==='r'?-1:+b.dataset.ico})});
+const cdraw=()=>{const c=$('cv'),x=c.getContext('2d'),W=c.width,s=Math.max(W/im.naturalWidth,W/im.naturalHeight)*cr.z,w=im.naturalWidth*s,h=im.naturalHeight*s;cr.x=Math.max(-(w-W)/2,Math.min((w-W)/2,cr.x));cr.y=Math.max(-(h-W)/2,Math.min((h-W)/2,cr.y));x.fillStyle='#fff';x.fillRect(0,0,W,W);x.imageSmoothingQuality='high';x.drawImage(im,(W-w)/2+cr.x,(W-h)/2+cr.y,w,h)};
+$('fpic').onchange=e=>{const f=e.target.files[0];if(!f)return;$('icoerr').textContent='';const u=URL.createObjectURL(f),g=new Image();g.onload=()=>{im=g;cr={x:0,y:0,z:1};$('zm').value=1;$('icos').hidden=true;$('crop').hidden=false;cdraw();setTimeout(()=>URL.revokeObjectURL(u),2000)};g.onerror=()=>{URL.revokeObjectURL(u);$('icoerr').textContent='この画像は開けませんでした。別の写真をえらんでください'};g.src=u};
+$('zm').oninput=e=>{const z=+e.target.value;cr.x*=z/cr.z;cr.y*=z/cr.z;cr.z=z;cdraw()};
+{let p=null;const c=$('cv');c.onpointerdown=e=>{p=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!p)return;const k=c.width/c.clientWidth;cr.x+=(e.clientX-p[0])*k;cr.y+=(e.clientY-p[1])*k;p=[e.clientX,e.clientY];cdraw()};c.onpointerup=c.onpointercancel=()=>p=null}
+$('picno').onclick=()=>{$('crop').hidden=true;$('icos').hidden=false;$('fpic').value=''};
+$('picok').onclick=()=>{const o=document.createElement('canvas');o.width=o.height=200;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage($('cv'),0,0,200,200);saveIco({p:o.toDataURL('image/jpeg',.82),i:-1})};
+
 // ===== 操作 =====
 let delId=null;
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
@@ -398,6 +420,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(x.iam){me=x.iam;if(!demo)ls.set('me',me);show('me')}
  else if(x.p){if(D.by[x.p])show('me',x.p)}else if(x.s&&b.classList.contains('tilt'))openSpot(x.s);
  else if(x.look){const l=LOOKS[x.look];$('spotin').innerHTML=`<span class="mute">${l.pref}</span><h2>${l.name}</h2><div style="width:min(300px,70vw);background:var(--sea);border-radius:24px">${lookSVG(l)}</div><p>${l.line}</p><button data-close>とじる</button>`;$('dspot').showModal()}
+ else if(x.icon)openIco(x.icon);
  else if(x.logfor)openLog(x.logfor);else if(x.editm)openMem(D.by[x.editm]);
  else if(x.edit)openLog(null,D.runs.find(r=>r.id===x.edit));
  else if(x.del){if(delId!==x.del){delId=x.del;b.textContent='本当にけす';return}const r=D.runs.find(r=>r.id===x.del);if(r&&await save('logs',r.doc,{r:{[r.id]:{x:1}}}))toast('記録をけしました')}
